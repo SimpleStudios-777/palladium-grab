@@ -1,0 +1,14 @@
+{
+  "shake": [0.15, 0.65],
+  "sounds": [
+    { "sound": "minecraft:entity.player.attack.knockback", "volume": 1, "pitch": [1.1, 0.7] },
+    { "sound": "minecraft:entity.firework_rocket.large_blast", "volume": 0.9, "pitch": 0.7, "min_strength": 0.7 }
+  ],
+  "rings": [
+    { "size": [1, 2.4], "color": "glow" },
+    { "size": [0.7, 1.7], "color": "glow", "forward": 0.7, "min_strength": 0.7 }
+  ],
+  "particles": [
+    { "particle": "minecraft:cloud", "shape": "spray", "count": [4, 14], "speed": [0.03, 0.3] }
+  ]
+}

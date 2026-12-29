@@ -1,0 +1,40 @@
+{
+  "name": "Settings test",
+  "icon": "minecraft:lead",
+  "abilities": {
+    "grab": {
+      "type": "palladium_grab:grab",
+      "escape_presses": 4,
+      "escape_by_jumping": false,
+      "escape_decay": 0,
+      "effect": "palladium_grab:none",
+      "struggle_effect": "palladium_grab_gametest:struggle",
+      "conditions": { "enabling": { "type": "palladium:action" } }
+    },
+    "push": {
+      "type": "palladium_grab:push",
+      "charge_time": 20,
+      "wall_damage": 0,
+      "effect": "palladium_grab_gametest:push",
+      "thrown_animation": "palladium_grab_gametest:thrown",
+      "trail_effect": "palladium_grab:none",
+      "conditions": { "enabling": { "type": "palladium:held" } }
+    },
+    "half_charged": {
+      "type": "palladium:dummy",
+      "conditions": { "enabling": { "type": "palladium_grab:charging", "min": 0.5 } }
+    },
+    "almost_free": {
+      "type": "palladium:dummy",
+      "conditions": { "enabling": { "type": "palladium_grab:holding_someone", "min_escape": 0.75 } }
+    },
+    "struggle": {
+      "type": "palladium_grab:struggle",
+      "conditions": { "enabling": { "type": "palladium:action" } }
+    },
+    "held": {
+      "type": "palladium:dummy",
+      "conditions": { "enabling": { "type": "palladium_grab:being_held" } }
+    }
+  }
+}

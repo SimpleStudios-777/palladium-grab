@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "com.palladiumgrab.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": ["EntityMixin", "LivingEntityMixin", "LivingEntityAccessor", "PlayerMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

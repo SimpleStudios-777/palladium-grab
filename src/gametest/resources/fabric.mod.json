@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "palladium_grab_gametest",
+  "version": "1.0.0",
+  "name": "Palladium Grab automatic tests",
+  "environment": "*",
+  "entrypoints": {
+    "client": ["com.palladiumgrab.test.GrabTest"],
+    "preLaunch": ["com.palladiumgrab.client.ClientCheck"],
+    "fabric-gametest": ["com.palladiumgrab.test.ServerTests"]
+  },
+  "mixins": [{ "config": "palladium_grab_gametest.mixins.json", "environment": "client" }]
+}

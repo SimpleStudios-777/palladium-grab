@@ -1,0 +1,5 @@
+{
+  "sounds": [
+    { "sound": "minecraft:entity.player.attack.sweep", "volume": [0.4, 0.7], "pitch": [0.7, 0.8] }
+  ]
+}

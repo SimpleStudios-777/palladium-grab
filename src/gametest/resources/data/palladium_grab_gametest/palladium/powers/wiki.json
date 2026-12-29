@@ -1,0 +1,74 @@
+{
+  "name": "Examples from the wiki",
+  "icon": "minecraft:book",
+  "abilities": {
+    "grab": {
+      "type": "palladium_grab:grab",
+      "title": "Grab",
+      "list_index": 0,
+      "animation": "palladium_grab:two_hand",
+      "conditions": {
+        "enabling": {
+          "type": "palladium:action",
+          "cooldown": 10
+        }
+      }
+    },
+    "throw": {
+      "type": "palladium_grab:push",
+      "title": "Hold to Throw",
+      "list_index": 1,
+      "charge_time": 40,
+      "max_power": 3,
+      "conditions": {
+        "enabling": {
+          "type": "palladium:held"
+        }
+      }
+    },
+    "punch": {
+      "type": "palladium_grab:attack",
+      "title": "Punch",
+      "list_index": 2,
+      "clips": [
+        "punch",
+        "hook"
+      ],
+      "damage": 3,
+      "conditions": {
+        "unlocking": {
+          "type": "palladium_grab:holding_someone",
+          "animation": "palladium_grab:one_hand"
+        },
+        "enabling": {
+          "type": "palladium:held"
+        }
+      }
+    },
+    "wriggle_out": {
+      "type": "palladium_grab:struggle",
+      "title": "Wriggle Out",
+      "presses": 10,
+      "conditions": {
+        "unlocking": {
+          "type": "palladium_grab:being_held"
+        },
+        "enabling": {
+          "type": "palladium:action",
+          "cooldown": 200
+        }
+      }
+    },
+    "charged_sound": {
+      "type": "palladium:play_sound",
+      "hidden": true,
+      "sound": "minecraft:block.note_block.pling",
+      "conditions": {
+        "enabling": {
+          "type": "palladium_grab:charging",
+          "min": 1
+        }
+      }
+    }
+  }
+}

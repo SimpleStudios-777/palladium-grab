@@ -1,0 +1,6 @@
+{
+  "sounds": [
+    { "sound": "minecraft:item.armor.equip_leather", "volume": 1, "pitch": 0.7, "pitch_variation": 0.05 },
+    { "sound": "minecraft:entity.player.attack.weak", "volume": 0.6, "pitch": 0.8 }
+  ]
+}

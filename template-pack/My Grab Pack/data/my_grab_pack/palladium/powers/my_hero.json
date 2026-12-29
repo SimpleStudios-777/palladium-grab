@@ -1,0 +1,30 @@
+{
+  "name": "My Hero",
+  "icon": "minecraft:lead",
+  "abilities": {
+    "grab": {
+      "type": "palladium_grab:grab",
+      "title": "Overhead Lift",
+      "icon": "minecraft:lead",
+      "list_index": 0,
+      "animation": "my_grab_pack:overhead",
+      "escape_presses": 15,
+      "carry_speed": 0.8,
+      "conditions": {
+        "enabling": { "type": "palladium:action", "cooldown": 10 }
+      }
+    },
+    "throw": {
+      "type": "palladium_grab:push",
+      "title": "Hold to Throw",
+      "icon": "minecraft:piston",
+      "list_index": 1,
+      "effect": "my_grab_pack:fire_throw",
+      "max_power": 2.8,
+      "conditions": {
+        "unlocking": { "type": "palladium_grab:holding_someone" },
+        "enabling": { "type": "palladium:held" }
+      }
+    }
+  }
+}

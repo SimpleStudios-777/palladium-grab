@@ -1,0 +1,18 @@
+{
+  "shake": 0.6,
+  "sounds": [
+    { "sound": "minecraft:entity.generic.explode", "volume": [0.1, 0.5], "pitch": 1.5 }
+  ],
+  "flashes": [
+    { "size": 1.1 }
+  ],
+  "rings": [
+    { "size": 1.8 }
+  ],
+  "particles": [
+    { "particle": "minecraft:cloud", "shape": "spray", "count": 8, "speed": -0.15 }
+  ],
+  "blocks": [
+    { "forward": 0.4, "count": 28, "speed": 0.2, "spread": 0.5 }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "pack": {
+    "id": "my_grab_pack",
+    "description": "My first grab",
+    "pack_format": 8,
+    "version": "1.0.0"
+  },
+  "dependencies": {
+    "palladium": ">=4.5.0",
+    "palladium_grab": ">=0.3.0"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "particles": [
+    { "particle": "minecraft:poof", "shape": "cloud", "count": 1, "spread": 0 },
+    { "particle": "minecraft:cloud", "shape": "cloud", "count": 1, "spread": 0, "min_strength": 0.4 }
+  ]
+}

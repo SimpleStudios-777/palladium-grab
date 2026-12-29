@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Palladium Grab animation viewer</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; height: 100vh; display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, 40%); font: 15px system-ui, sans-serif; background: #20242e; color: #e8eaf0; }
+  main { display: flex; flex-direction: column; min-height: 0; }
+  canvas { flex: 1; min-height: 0; width: 100%; object-fit: contain; cursor: grab; touch-action: none; }
+  .bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 12px 16px; background: #171a22; }
+  .bar input[type=range] { flex: 1; min-width: 120px; accent-color: #6cf27a; }
+  button, select, .file { font: inherit; color: inherit; background: #323948; border: 1px solid #48516a; border-radius: 6px; padding: 6px 12px; cursor: pointer; }
+  button:hover, select:hover, .file:hover { background: #3d465a; }
+  :focus-visible, .file:focus-within { outline: 2px solid #6cf27a; outline-offset: 1px; }
+  .file input { position: absolute; opacity: 0; width: 1px; }
+  section { display: flex; flex-direction: column; min-height: 0; border-left: 1px solid #0e1016; }
+  textarea { flex: 1; resize: none; border: 0; outline: 0; padding: 14px; background: #14161d; color: #d5dae6; font: 13px/1.5 ui-monospace, Consolas, monospace; white-space: pre; tab-size: 2; }
+  #message { padding: 10px 16px; background: #171a22; min-height: 42px; color: #a9b1c4; overflow-wrap: anywhere; }
+  #message.error { color: #ff9d8a; }
+  @media (max-width: 800px) { body { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; } section { border-left: 0; } }
+</style>
+</head>
+<body>
+<main>
+  <canvas id="view" width="640" height="640" aria-label="Preview. Drag to turn, scroll to zoom"></canvas>
+  <div class="bar">
+    <button id="play">Pause</button>
+    <select id="clip" aria-label="Clip"></select>
+    <input id="time" type="range" min="0" max="40" step="0.25" value="0" aria-label="Time in ticks">
+    <span id="tick">0</span>
+    <select id="speed" aria-label="Speed"><option value="1">Normal speed</option><option value="0.5">Half speed</option><option value="0.2">Slow motion</option></select>
+    <label><input id="telekinesis" type="checkbox"> Telekinesis</label>
+  </div>
+</main>
+<section>
+  <div class="bar">
+    <label class="file">Open a file<input id="file" type="file" accept=".json"></label>
+    <button id="save">Save</button>
+  </div>
+  <textarea id="json" spellcheck="false" aria-label="Animation file"></textarea>
+  <div id="message"></div>
+</section>
+<script src="pose.js"></script>
+<script>
+const $ = id => document.getElementById(id), canvas = $('view'), paint = canvas.getContext('2d');
+const picture = paint.createImageData(canvas.width, canvas.height), camera = { yaw: 70, pitch: 12, distance: 4.4 };
+let clips = {}, playing = true, time = 0, last = 0, name = 'my_grab.json';
+
+const EXAMPLE = {
+  hold: {
+    length: 40,
+    grabber: { left_arm: { 0: [-117, 17, 0], 20: [-119, 15, 0], 40: [-117, 17, 0] } },
+    victim: {
+      position: [-0.13, 0.25, 0.65], rotation: [-8, 0, 0],
+      right_arm: [-95, -20, 0], left_arm: [-95, 20, 0],
+      right_leg: { 0: [5, 0, 4], 20: [-10, 0, 4], 40: [5, 0, 4] }, left_leg: { 0: [-10, 0, -4], 20: [5, 0, -4], 40: [-10, 0, -4] },
+    },
+  },
+};
+// Keeps [x, y, z] on one line, like the files that come with the mod
+const write = json => JSON.stringify(json, null, 2).replace(/\[[^\[\]{}]*\]/g, list => list.replace(/\s+/g, ' ').replace('[ ', '[').replace(' ]', ']'));
+
+function load() {
+  try {
+    clips = GrabPose.read(JSON.parse($('json').value));
+    const chosen = $('clip').value;
+    $('clip').replaceChildren(...Object.keys(clips).map(clip => new Option(clip.replace('moves/', 'move: '), clip)));
+    $('clip').value = clips[chosen] ? chosen : clips.hold ? 'hold' : Object.keys(clips)[0];
+    $('message').className = '';
+    $('message').textContent = 'Blue is the grabber, orange is the victim. Drag to turn, scroll to zoom.';
+    choose();
+  } catch (error) { // Keeps showing the last version that worked
+    $('message').className = 'error';
+    $('message').textContent = error.message;
+  }
+}
+function choose() { $('time').max = clips[$('clip').value].length; time = Math.min(time, clips[$('clip').value].length); }
+function open(text) { $('json').value = text; time = 0; load(); }
+
+function frame(now) {
+  const clip = clips[$('clip').value], passed = Math.min(100, now - last) / 50;
+  last = now;
+  if (clip) {
+    // Moves wait a moment before they start again
+    if (playing) time = (time + passed * $('speed').value) % (clip.length + (clip.loop ? 0 : 10));
+    $('time').value = time;
+    $('tick').textContent = 'tick ' + Math.min(time, clip.length).toFixed(1);
+    GrabPose.draw(picture.data, canvas.width, canvas.height, GrabPose.scene(clips, $('clip').value, time, $('telekinesis').checked), camera);
+    paint.putImageData(picture, 0, 0);
+  }
+  requestAnimationFrame(frame);
+}
+
+$('json').addEventListener('input', load);
+$('clip').addEventListener('change', () => { time = 0; choose(); });
+$('play').addEventListener('click', () => { playing = !playing; $('play').textContent = playing ? 'Pause' : 'Play'; });
+$('time').addEventListener('input', () => { time = Number($('time').value); playing = false; $('play').textContent = 'Play'; });
+canvas.addEventListener('pointerdown', event => canvas.setPointerCapture(event.pointerId));
+canvas.addEventListener('pointermove', event => {
+  if (!event.buttons) return;
+  camera.yaw += event.movementX * 0.5;
+  camera.pitch = Math.max(-20, Math.min(85, camera.pitch + event.movementY * 0.4));
+});
+canvas.addEventListener('wheel', event => { event.preventDefault(); camera.distance = Math.max(2, Math.min(12, camera.distance * (event.deltaY > 0 ? 1.1 : 0.9))); }, { passive: false });
+const read = async file => { name = file.name; open(await file.text()); };
+$('file').addEventListener('change', event => event.target.files[0] && read(event.target.files[0]));
+addEventListener('dragover', event => event.preventDefault());
+addEventListener('drop', event => { event.preventDefault(); if (event.dataTransfer.files[0]) read(event.dataTransfer.files[0]); });
+$('save').addEventListener('click', () => {
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(new Blob([$('json').value], { type: 'application/json' }));
+  link.download = name;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+});
+open(write(EXAMPLE));
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

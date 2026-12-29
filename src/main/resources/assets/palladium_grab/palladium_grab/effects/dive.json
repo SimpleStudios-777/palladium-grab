@@ -1,0 +1,8 @@
+{
+  "sounds": [
+    { "sound": "minecraft:item.trident.riptide_2", "volume": 0.7, "pitch": 0.8 }
+  ],
+  "particles": [
+    { "particle": "minecraft:cloud", "shape": "circle", "count": 12, "speed": 0.12, "spread": 0.5 }
+  ]
+}

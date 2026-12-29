@@ -1,0 +1,195 @@
+plugins {
+    id 'fabric-loom' version '1.10.5'
+}
+
+version = "${project.mod_version}+${project.minecraft_version}-fabric"
+group = project.maven_group
+base { archivesName = project.archives_base_name }
+
+repositories {
+    exclusiveContent {
+        forRepository { maven { url = 'https://api.modrinth.com/maven' } }
+        filter { includeGroup 'maven.modrinth' }
+    }
+    maven { url = 'https://maven.threetag.net' }
+    maven { url = 'https://maven.kosmx.dev/' }
+    maven { url = 'https://mvn.devos.one/releases/' }
+    maven { url = 'https://raw.githubusercontent.com/Fuzss/modresources/main/maven/' }
+    maven { url = 'https://maven.jamieswhiteshirt.com/libs-release' }
+}
+
+sourceSets {
+    gametest
+}
+
+// Example packs, which the tests check too
+def packFolders = ['test-hero', 'template-pack'].collect { file(it).absolutePath }
+
+loom {
+    splitEnvironmentSourceSets()
+    mods {
+        palladium_grab {
+            sourceSet sourceSets.main
+            sourceSet sourceSets.client
+        }
+        palladium_grab_gametest {
+            sourceSet sourceSets.gametest
+        }
+    }
+
+    runs {
+        // ---- These two don't open a window ----
+
+        // Every move and setting, on a server
+        serverTests {
+            server()
+            name 'Server tests'
+            source sourceSets.gametest
+            runDir 'run/server-tests'
+            vmArgs '-Dfabric-api.gametest', '-Djava.awt.headless=true'
+        }
+        // Mixins, animation files and effect files
+        clientCheck {
+            client()
+            name 'Client check'
+            source sourceSets.gametest
+            runDir 'run/client-check'
+            // Even if the check didn't stop the game in time, it couldn't open a window without this library.
+            vmArgs '-Djava.awt.headless=true', '-Dorg.lwjgl.glfw.libname=none'
+            property 'grabtest.role', 'check'
+            property 'grabtest.packs', packFolders.join(';')
+        }
+
+        // ---- These open the game and play it by themselves ----
+
+        // Plays through a grab and saves screenshots to run/gametest/screenshots
+        gametest {
+            client()
+            name 'Automatic grab test'
+            source sourceSets.gametest
+            runDir 'run/gametest'
+        }
+        // Every move on all four of the test hero's pages
+        ['1', '2'].each { half ->
+            create("gametestMoves${half}") {
+                client()
+                name "Automatic moves test, half ${half}"
+                source sourceSets.gametest
+                runDir "run/gametest-moves${half}"
+                property 'grabtest.role', "moves${half}"
+            }
+        }
+        // Being held, with real key presses
+        gametestEscape {
+            client()
+            name 'Automatic escape test'
+            source sourceSets.gametest
+            runDir 'run/gametest-escape'
+            property 'grabtest.role', 'escape'
+        }
+        // Stays open and photographs animations, see Lab.java
+        gametestLab {
+            client()
+            name 'Animation lab'
+            source sourceSets.gametest
+            runDir 'run/lab'
+            property 'grabtest.role', 'lab'
+        }
+        // Start both of these together to test with two real game windows
+        gametestHost {
+            client()
+            name 'Two window test, hero'
+            source sourceSets.gametest
+            runDir 'run/gametest-host'
+            property 'grabtest.role', 'host'
+            programArgs '--username', 'Hero'
+        }
+        gametestGuest {
+            client()
+            name 'Two window test, laggy player'
+            source sourceSets.gametest
+            runDir 'run/gametest-guest'
+            property 'grabtest.role', 'guest'
+            programArgs '--username', 'Guest'
+        }
+    }
+}
+
+sourceSets.gametest {
+    compileClasspath += sourceSets.main.output + sourceSets.client.output + sourceSets.client.compileClasspath
+    runtimeClasspath += sourceSets.main.output + sourceSets.client.output + sourceSets.client.runtimeClasspath
+}
+
+['run/server-tests', 'run/gametest', 'run/gametest-moves1', 'run/gametest-moves2', 'run/gametest-escape', 'run/lab', 'run/gametest-host', 'run/gametest-guest', 'run/release', 'run/release-moves', 'run/release-escape', 'run/release-check'].each { dir ->
+    def install = tasks.register("installTestHero_${dir.replace('run/', '')}", Copy) {
+        from packFolders
+        into "${dir}/addonpacks"
+    }
+    tasks.matching { (it.name.startsWith('runGametest') || it.name == 'runServerTests') && !dir.contains('release') }.configureEach { dependsOn install }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    mappings loom.officialMojangMappings()
+    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+
+    modImplementation "maven.modrinth:threetag-palladium:${project.palladium_version}"
+
+    // Palladium ships these inside its own jar. Loom needs them listed for development.
+    modImplementation("net.threetag:palladiumcore-fabric:${project.palladiumcore_version}") { transitive = false }
+    modImplementation("dev.kosmx.player-anim:player-animation-lib-fabric:${project.player_anim_version}") { transitive = false }
+    modLocalRuntime("fuzs.forgeconfigapiport:forgeconfigapiport-fabric:${project.forge_config_api_port_version}") { transitive = false }
+    modLocalRuntime("io.github.fabricators_of_create.Porting-Lib:attributes:${project.portinglib_version}") { transitive = false }
+    modLocalRuntime("io.github.fabricators_of_create.Porting-Lib:core:${project.portinglib_version}") { transitive = false }
+    modLocalRuntime("com.jamieswhiteshirt:reach-entity-attributes:2.4.0") { transitive = false }
+    modLocalRuntime("teamreborn:energy:${project.energy_version}") { transitive = false }
+    localRuntime "com.electronwill.night-config:core:3.6.5"
+    localRuntime "com.electronwill.night-config:toml:3.6.5"
+}
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('fabric.mod.json') { expand 'version': project.version }
+}
+
+jar { from 'LICENSE' }
+
+tasks.withType(JavaCompile).configureEach { it.options.release = 17 }
+
+java {
+    withSourcesJar()
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+// Runs the finished jar with the real Palladium jar, the way a launcher does.
+tasks.register('gametestJar', Jar) {
+    from sourceSets.gametest.output
+    destinationDirectory = layout.buildDirectory.dir('gametest')
+    archiveClassifier = 'gametest-dev'
+}
+tasks.register('remapGametestJar', net.fabricmc.loom.task.RemapJarTask) {
+    inputFile = gametestJar.archiveFile
+    classpath.from sourceSets.gametest.compileClasspath
+    addNestedDependencies = false
+    destinationDirectory = layout.buildDirectory.dir('gametest')
+    archiveClassifier = 'gametest'
+}
+configurations { releaseMods { transitive = false } }
+dependencies {
+    releaseMods "maven.modrinth:threetag-palladium:${project.palladium_version}"
+    releaseMods "maven.modrinth:fabric-api:${project.fabric_version}"
+}
+// Check doesn't open a window. The others do.
+[Check: ['check', 'release-check'], Test: ['solo', 'release'], Moves: ['moves2', 'release-moves'], Escape: ['escape', 'release-escape']].each { kind, setup ->
+    tasks.register("runRelease${kind}", net.fabricmc.loom.task.prod.ClientProductionRunTask) {
+        mods.from configurations.releaseMods, remapGametestJar
+        runDir = file("run/${setup[1]}")
+        jvmArgs.add "-Dgrabtest.role=${setup[0]}"
+        if (kind == 'Check') {
+            jvmArgs.addAll '-Djava.awt.headless=true', '-Dorg.lwjgl.glfw.libname=none', "-Dgrabtest.packs=${packFolders.join(';')}"
+        }
+        dependsOn "installTestHero_${setup[1]}"
+    }
+}

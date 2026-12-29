@@ -1,0 +1,227 @@
+{
+  "name": "Grab Test Hero",
+  "icon": "minecraft:lead",
+  "abilities": {
+    "flight": {
+      "type": "palladium:attribute_modifier",
+      "title": "Flight",
+      "icon": "minecraft:feather",
+      "attribute": "palladium:flight_speed",
+      "uuid": "5d0c4a3e-7a43-4a0a-9a53-0f3f0c1b7a01",
+      "amount": 0.7,
+      "operation": 0
+    },
+    "flight_flexibility": {
+      "type": "palladium:attribute_modifier",
+      "hidden": true,
+      "attribute": "palladium:flight_flexibility",
+      "uuid": "5d0c4a3e-7a43-4a0a-9a53-0f3f0c1b7a02",
+      "amount": 5,
+      "operation": 0
+    },
+    "soft_landing": {
+      "type": "palladium:attribute_modifier",
+      "hidden": true,
+      "attribute": "palladium:fall_resistance",
+      "uuid": "5d0c4a3e-7a43-4a0a-9a53-0f3f0c1b7a03",
+      "amount": 100,
+      "operation": 0
+    },
+
+    "two_hand_grab": {
+      "type": "palladium_grab:grab",
+      "title": "Two-Hand Grab",
+      "icon": "minecraft:lead",
+      "list_index": 0,
+      "animation": "palladium_grab:two_hand",
+      "escape_presses": 14,
+      "conditions": { "enabling": { "type": "palladium:action", "cooldown": 10 } }
+    },
+    "two_hand_throw": {
+      "type": "palladium_grab:push",
+      "title": "Hold to Throw",
+      "icon": "minecraft:piston",
+      "list_index": 1,
+      "conditions": { "enabling": { "type": "palladium:held" } }
+    },
+    "two_hand_slam": {
+      "type": "palladium_grab:slam",
+      "title": "Slam (Dive in the Air)",
+      "icon": "minecraft:anvil",
+      "list_index": 2,
+      "conditions": {
+        "unlocking": { "type": "palladium_grab:holding_someone", "animation": "palladium_grab:two_hand" },
+        "enabling": { "type": "palladium:action", "cooldown": 20 }
+      }
+    },
+
+    "one_hand_grab": {
+      "type": "palladium_grab:grab",
+      "title": "One-Hand Grab",
+      "icon": "minecraft:chain",
+      "list_index": 5,
+      "animation": "palladium_grab:one_hand",
+      "carry_speed": 0.85,
+      "escape_presses": 16,
+      "conditions": { "enabling": { "type": "palladium:action", "cooldown": 10 } }
+    },
+    "one_hand_throw": {
+      "type": "palladium_grab:push",
+      "title": "Hold to Throw",
+      "icon": "minecraft:piston",
+      "list_index": 6,
+      "max_power": 2.0,
+      "conditions": { "enabling": { "type": "palladium:held" } }
+    },
+    "one_hand_punch": {
+      "type": "palladium_grab:attack",
+      "title": "Punch (Hold for a Combo)",
+      "icon": "minecraft:iron_sword",
+      "list_index": 7,
+      "clips": ["punch", "hook"],
+      "damage": 3.0,
+      "windup": 8,
+      "recovery": 4,
+      "conditions": {
+        "unlocking": { "type": "palladium_grab:holding_someone", "animation": "palladium_grab:one_hand" },
+        "enabling": { "type": "palladium:held" }
+      }
+    },
+    "one_hand_uppercut": {
+      "type": "palladium_grab:attack",
+      "title": "Uppercut",
+      "icon": "minecraft:firework_rocket",
+      "list_index": 8,
+      "clips": ["uppercut"],
+      "damage": 6.0,
+      "windup": 11,
+      "recovery": 8,
+      "launch": 1.1,
+      "effect": "palladium_grab:heavy",
+      "conditions": {
+        "unlocking": { "type": "palladium_grab:holding_someone", "animation": "palladium_grab:one_hand" },
+        "enabling": { "type": "palladium:action", "cooldown": 20 }
+      }
+    },
+    "one_hand_slam": {
+      "type": "palladium_grab:slam",
+      "title": "Slam (Dive in the Air)",
+      "icon": "minecraft:anvil",
+      "list_index": 9,
+      "conditions": {
+        "unlocking": { "type": "palladium_grab:holding_someone", "animation": "palladium_grab:one_hand" },
+        "enabling": { "type": "palladium:action", "cooldown": 20 }
+      }
+    },
+
+    "telekinesis_grab": {
+      "type": "palladium_grab:grab",
+      "title": "Telekinesis",
+      "icon": "minecraft:ender_eye",
+      "list_index": 10,
+      "animation": "palladium_grab:telekinesis",
+      "style": "telekinesis",
+      "range": 12.0,
+      "distance": 4.0,
+      "min_distance": 2.0,
+      "max_distance": 12.0,
+      "glow_color": "#6cf27a",
+      "effect": "palladium_grab:telekinesis_grab",
+      "escape_presses": 20,
+      "conditions": { "enabling": { "type": "palladium:action", "cooldown": 10 } }
+    },
+    "telekinesis_fling": {
+      "type": "palladium_grab:push",
+      "title": "Hold to Fling",
+      "icon": "minecraft:piston",
+      "list_index": 11,
+      "max_power": 3.0,
+      "range": 8.0,
+      "conditions": { "enabling": { "type": "palladium:held" } }
+    },
+    "telekinesis_closer": {
+      "type": "palladium_grab:hold_distance",
+      "title": "Closer",
+      "icon": "minecraft:slime_ball",
+      "list_index": 12,
+      "speed": -0.25,
+      "conditions": {
+        "unlocking": { "type": "palladium_grab:holding_someone", "animation": "palladium_grab:telekinesis" },
+        "enabling": { "type": "palladium:held" }
+      }
+    },
+    "telekinesis_farther": {
+      "type": "palladium_grab:hold_distance",
+      "title": "Farther",
+      "icon": "minecraft:ender_pearl",
+      "list_index": 13,
+      "speed": 0.25,
+      "conditions": {
+        "unlocking": { "type": "palladium_grab:holding_someone", "animation": "palladium_grab:telekinesis" },
+        "enabling": { "type": "palladium:held" }
+      }
+    },
+    "telekinesis_crush": {
+      "type": "palladium_grab:attack",
+      "title": "Crush",
+      "icon": "minecraft:amethyst_shard",
+      "list_index": 14,
+      "clips": ["crush"],
+      "damage": 4.0,
+      "windup": 10,
+      "recovery": 8,
+      "effect": "palladium_grab:crush",
+      "conditions": {
+        "unlocking": { "type": "palladium_grab:holding_someone", "animation": "palladium_grab:telekinesis" },
+        "enabling": { "type": "palladium:action", "cooldown": 20 }
+      }
+    },
+
+    "foot_grab": {
+      "type": "palladium_grab:grab",
+      "title": "Foot Grab",
+      "icon": "minecraft:leather_boots",
+      "list_index": 15,
+      "animation": "palladium_grab:foot",
+      "style": "feet",
+      "carry_speed": 0.9,
+      "escape_presses": 12,
+      "conditions": { "enabling": { "type": "palladium:action", "cooldown": 10 } }
+    },
+    "foot_shove": {
+      "type": "palladium_grab:push",
+      "title": "Hold to Shove",
+      "icon": "minecraft:piston",
+      "list_index": 16,
+      "conditions": { "enabling": { "type": "palladium:held" } }
+    },
+    "foot_kick": {
+      "type": "palladium_grab:attack",
+      "title": "Kick Away",
+      "icon": "minecraft:iron_boots",
+      "list_index": 17,
+      "clips": ["kick"],
+      "damage": 5.0,
+      "windup": 10,
+      "recovery": 8,
+      "launch": 1.5,
+      "effect": "palladium_grab:heavy",
+      "conditions": {
+        "unlocking": { "type": "palladium_grab:holding_someone", "animation": "palladium_grab:foot" },
+        "enabling": { "type": "palladium:action", "cooldown": 20 }
+      }
+    },
+    "foot_stomp": {
+      "type": "palladium_grab:slam",
+      "title": "Stomp (Dive in the Air)",
+      "icon": "minecraft:anvil",
+      "list_index": 18,
+      "damage": 7.0,
+      "radius": 3.5,
+      "conditions": {
+        "unlocking": { "type": "palladium_grab:holding_someone", "animation": "palladium_grab:foot" },
+        "enabling": { "type": "palladium:action", "cooldown": 20 }
+      }
+    }
+  }
+}

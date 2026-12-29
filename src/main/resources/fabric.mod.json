@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "palladium_grab",
+  "version": "${version}",
+  "name": "Palladium Grab",
+  "description": "A tool for Palladium pack makers: customizable grabs, throws and slams where both players share one animation.",
+  "authors": ["SimpleStudios-777"],
+  "contact": {
+    "homepage": "https://github.com/SimpleStudios-777/palladium-grab",
+    "sources": "https://github.com/SimpleStudios-777/palladium-grab",
+    "issues": "https://github.com/SimpleStudios-777/palladium-grab/issues"
+  },
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.palladiumgrab.PalladiumGrab"],
+    "client": ["com.palladiumgrab.client.PalladiumGrabClient"]
+  },
+  "mixins": [
+    "palladium_grab.mixins.json",
+    { "config": "palladium_grab.client.mixins.json", "environment": "client" }
+  ],
+  "depends": {
+    "fabricloader": ">=0.18.2",
+    "fabric-api": "*",
+    "minecraft": "~1.20.1",
+    "java": ">=17",
+    "palladium": ">=4.5.0"
+  }
+}

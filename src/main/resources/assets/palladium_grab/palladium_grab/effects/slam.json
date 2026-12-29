@@ -1,0 +1,19 @@
+{
+  "shake": [0.7, 1.3],
+  "sounds": [
+    { "sound": "minecraft:entity.generic.explode", "volume": [0.6, 1], "pitch": [1.2, 0.8] },
+    { "sound": "minecraft:block.anvil.land", "volume": 0.25, "pitch": 0.5 }
+  ],
+  "flashes": [
+    { "size": [1.2, 2.2], "up": 0.3, "color": "#ffe9a8" }
+  ],
+  "rings": [
+    { "size": [2.4, 4.2], "up": 0.08, "facing": [0, 1, 0] }
+  ],
+  "particles": [
+    { "particle": "minecraft:cloud", "shape": "circle", "count": 20, "speed": [0.14, 0.3], "spread": 0.6, "up": 0.1 }
+  ],
+  "blocks": [
+    { "count": [30, 70], "speed": [0.28, 0.48], "spread": [0.9, 1.9] }
+  ]
+}

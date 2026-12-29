@@ -1,0 +1,12 @@
+{
+  "shake": 0.3,
+  "sounds": [
+    { "sound": "minecraft:entity.player.attack.strong", "volume": 1, "pitch": 0.9, "pitch_variation": 0.1 }
+  ],
+  "flashes": [
+    { "size": [0.55, 0.9] }
+  ],
+  "particles": [
+    { "particle": "minecraft:crit", "shape": "spray", "count": 8, "speed": 0.45 }
+  ]
+}

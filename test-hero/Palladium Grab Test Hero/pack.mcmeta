@@ -1,0 +1,12 @@
+{
+  "pack": {
+    "id": "palladium_grab_test",
+    "description": "Test hero for Palladium Grab",
+    "pack_format": 8,
+    "version": "0.3.0"
+  },
+  "dependencies": {
+    "palladium": ">=4.5.0",
+    "palladium_grab": ">=0.3.0"
+  }
+}

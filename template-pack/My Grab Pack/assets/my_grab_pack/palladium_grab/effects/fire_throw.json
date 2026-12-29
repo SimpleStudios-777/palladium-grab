@@ -1,0 +1,13 @@
+{
+  "shake": [0.2, 0.7],
+  "sounds": [
+    { "sound": "minecraft:item.firecharge.use", "volume": 1, "pitch": [1.2, 0.7] }
+  ],
+  "rings": [
+    { "size": [1, 2.4], "color": "#ff9a3c" }
+  ],
+  "particles": [
+    { "particle": "minecraft:flame", "shape": "spray", "count": [6, 30], "speed": [0.1, 0.5] },
+    { "particle": "minecraft:lava", "shape": "cloud", "count": 6, "spread": 0.3, "min_strength": 0.7 }
+  ]
+}

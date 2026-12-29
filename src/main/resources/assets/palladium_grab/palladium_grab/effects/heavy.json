@@ -1,0 +1,17 @@
+{
+  "shake": 0.8,
+  "sounds": [
+    { "sound": "minecraft:entity.player.attack.crit", "volume": 1, "pitch": 0.6 },
+    { "sound": "minecraft:entity.generic.explode", "volume": 0.35, "pitch": 1.6 }
+  ],
+  "flashes": [
+    { "size": [1, 1.6], "color": "#ffe9a8" }
+  ],
+  "rings": [
+    { "size": 1.4 }
+  ],
+  "particles": [
+    { "particle": "minecraft:crit", "shape": "spray", "count": 18, "speed": 0.8 },
+    { "particle": "minecraft:poof", "shape": "spray", "count": 6, "speed": 0.25 }
+  ]
+}

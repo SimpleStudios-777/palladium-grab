@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "com.palladiumgrab.client.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "client": ["CameraMixin", "ClientPacketListenerMixin", "ItemInHandRendererMixin", "KeyboardHandlerMixin", "LivingEntityRendererMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

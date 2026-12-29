@@ -1,0 +1,12 @@
+{
+  "sounds": [
+    { "sound": "minecraft:block.beacon.activate", "volume": 0.6, "pitch": 1.7 },
+    { "sound": "minecraft:block.amethyst_block.chime", "volume": 1, "pitch": 0.7 }
+  ],
+  "rings": [
+    { "color": "glow", "size": 1.1, "facing": [0, 1, 0] }
+  ],
+  "particles": [
+    { "particle": "dust", "color": "glow", "shape": "cloud", "count": 10, "spread": 0.5, "size": 1 }
+  ]
+}
