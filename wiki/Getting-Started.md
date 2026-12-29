@@ -35,7 +35,7 @@ Look at the test player and press **V** to lift them over your head. Hold **B** 
 
 ## 3. Make it yours
 
-Rename `my_grab_pack` everywhere: the two folders with that name, and inside the files. Then change what you like.
+Rename `my_grab_pack` everywhere: the two folders with that name, and inside the files, `pack.mcmeta` too. Then change what you like.
 
 - After changing a **power**, type `/reload`.
 - After changing an **animation** or **effect**, press **F3 + T**.
