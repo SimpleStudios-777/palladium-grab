@@ -29,7 +29,7 @@ It works on players and mobs.
 You need Minecraft 1.20.1 with Fabric, Fabric API and Palladium 4.5 or newer.
 
 1. Get the mod from [Releases](https://github.com/SimpleStudios-777/palladium-grab/releases) and put it in `mods`.
-2. Copy [`template-pack/My Grab Pack`](template-pack) into `addonpacks`.
+2. Get `My-Grab-Pack.zip` from the same page and unzip it into `addonpacks`.
 3. In a world with cheats, type `/superpower set my_grab_pack:my_hero` and `/grabdummy spawn`.
 4. Look at the test player and press **V** to grab. Hold **B** and let go to throw.
 

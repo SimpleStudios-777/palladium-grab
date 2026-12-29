@@ -8,12 +8,12 @@ the grabbing part.
 
 ## 1. Copy the starter pack
 
-Download [`template-pack/My Grab Pack`](https://github.com/SimpleStudios-777/palladium-grab/tree/main/template-pack)
-and put the `My Grab Pack` folder in the `addonpacks` folder of your game.
+Download `My-Grab-Pack.zip` from [Releases](https://github.com/SimpleStudios-777/palladium-grab/releases) and unzip it into
+the `addonpacks` folder of your game. `pack.mcmeta` has to be right inside the pack's folder.
 
 ```
 addonpacks/
-  My Grab Pack/
+  My-Grab-Pack/
     pack.mcmeta
     data/my_grab_pack/palladium/powers/my_hero.json          the power
     assets/my_grab_pack/palladium_grab/animations/overhead.json   its own animation
@@ -35,7 +35,7 @@ Look at the test player and press **V** to lift them over your head. Hold **B** 
 
 ## 3. Make it yours
 
-Rename `my_grab_pack` everywhere: the two folders, `pack.mcmeta`, and inside the files. Then change what you like.
+Rename `my_grab_pack` everywhere: the two folders with that name, and inside the files. Then change what you like.
 
 - After changing a **power**, type `/reload`.
 - After changing an **animation** or **effect**, press **F3 + T**.
@@ -62,6 +62,6 @@ Add this to the `abilities` of your power:
 and so on. Players switch pages with X.
 
 There is also a [test hero](https://github.com/SimpleStudios-777/palladium-grab/tree/main/test-hero) with every move on
-four pages. Its power file is a good place to copy from.
+four pages, also under Releases. Become it with `/superpower set palladium_grab_test:hero`. Its power file is a good place to copy from.
 
 Next: [Abilities](Abilities.md)
